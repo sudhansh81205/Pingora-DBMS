@@ -30,6 +30,8 @@ interface LoadingBarRef {
 
 import { useAuthStore } from "@/lib/store";
 
+const portfolioUrl = "https://sudhanshpersonalportfolio.netlify.app/";
+
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
   const location = useLocation();
@@ -136,13 +138,14 @@ export function Navbar() {
                     </NavLink>
                   </NavigationMenuItem>
                   <NavigationMenuItem>
-                    <NavLink
-                      to="https://github.com/atikx"
+                    <a
+                      href={portfolioUrl}
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="bg-transparent hover:bg-white/10 px-4 py-2 rounded-md"
                     >
                       About Me
-                    </NavLink>
+                    </a>
                   </NavigationMenuItem>
                 </NavigationMenuList>
               </NavigationMenu>
@@ -296,14 +299,15 @@ export function Navbar() {
                       >
                         Home
                       </NavLink>
-                      <NavLink
-                        to="https://github.com/atikx"
+                      <a
+                        href={portfolioUrl}
                         target="_blank"
+                        rel="noopener noreferrer"
                         className="block text-gray-900 hover:text-primary"
                         onClick={() => setIsOpen(false)}
                       >
                         About Me
-                      </NavLink>
+                      </a>
                     </div>
                   </div>
                 </SheetContent>
